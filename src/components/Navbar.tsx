@@ -103,7 +103,6 @@ export default function Navbar({ setIsModalOpen }: NavbarProps) {
           </div>
         </div>
       </nav>
-
       {mobileMenuOpen && (
         <div className="lg:hidden fixed inset-x-0 top-20 sm:top-24 bottom-0 bg-[#090909]/98 backdrop-blur-2xl z-50 border-t border-[#E5B822]/20 flex flex-col justify-between p-6 pb-8 sm:p-8 animate-in fade-in slide-in-from-top-4 duration-300 overflow-y-auto">
           <div className="space-y-6 pt-2">

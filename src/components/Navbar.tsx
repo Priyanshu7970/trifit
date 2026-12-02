@@ -44,42 +44,56 @@ export default function Navbar({ setIsModalOpen }: NavbarProps) {
             role="dialog"
             aria-modal="true"
             aria-label="Mobile Navigation"
-            style={{ minHeight: '100dvh', maxHeight: '100dvh' }}
-            className="lg:hidden fixed inset-0 z-9999 w-screen bg-[#090909] text-white flex flex-col overflow-y-auto"
+            style={{
+              position: 'fixed',
+              top: 0,
+              left: 0,
+              right: 0,
+              bottom: 0,
+              minHeight: '100vh',
+              zIndex: 2147483647,
+              backgroundColor: '#090909',
+            }}
+            className="lg:hidden text-white flex flex-col justify-between overflow-y-auto"
           >
-            {/* Compact Top Bar */}
-            <div className="flex items-center justify-between px-4 h-16 border-b border-[#E5B822]/25 shrink-0 bg-[#090909] sticky top-0 z-10">
+            {/* Top Bar */}
+            <div className="flex items-center justify-between px-5 h-20 border-b border-[#E5B822]/25 shrink-0 bg-[#090909]">
               <a
                 href="/"
                 onClick={() => setMobileMenuOpen(false)}
-                className="flex items-center gap-2.5"
+                className="flex items-center gap-3"
               >
-                <div className="w-9 h-9 rounded-full overflow-hidden bg-[#141414] ring-1 ring-[#E5B822]/40 shrink-0">
+                <div className="w-11 h-11 rounded-full overflow-hidden bg-[#141414] ring-1 ring-[#E5B822]/40 shrink-0">
                   <img
                     src={logo}
                     alt="Trifit logo"
                     className="w-full h-full object-cover"
                   />
                 </div>
-                <span className="text-lg font-black tracking-wider uppercase italic text-white leading-none">
-                  TRI<span className="text-[#F5D21B]">FIT</span>
-                </span>
+                <div className="flex flex-col">
+                  <span className="text-xl font-black tracking-wider uppercase italic text-white leading-none">
+                    TRI<span className="text-[#F5D21B]">FIT</span>
+                  </span>
+                  <span className="text-[9px] font-bold tracking-[0.2em] text-[#E5B822] uppercase mt-1 leading-none">
+                    Always Fit
+                  </span>
+                </div>
               </a>
 
               <button
                 type="button"
                 onClick={() => setMobileMenuOpen(false)}
                 aria-label="Close Menu"
-                className="flex items-center gap-1 px-3 py-1.5 rounded-lg bg-[#181818] border border-[#E5B822]/40 text-[#F5D21B] font-bold text-xs uppercase tracking-wider active:scale-95"
+                className="flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#181818] border border-[#E5B822]/40 text-[#F5D21B] font-bold text-xs uppercase tracking-wider active:scale-95"
               >
                 <span>Close</span>
-                <X className="w-4 h-4" />
+                <X className="w-5 h-5" />
               </button>
             </div>
 
-            {/* Compact Scrollable Links (starts at top so nothing gets clipped on short height) */}
-            <div className="px-4 py-3 flex flex-col divide-y divide-white/10">
-              <span className="text-[10px] font-black uppercase tracking-[0.2em] text-[#EA8C1E] pb-2">
+            {/* Full-Height Stretched Navigation Links */}
+            <div className="flex-1 px-6 py-4 flex flex-col justify-evenly">
+              <span className="text-[11px] font-black uppercase tracking-[0.25em] text-[#EA8C1E]">
                 NAVIGATION
               </span>
               {mobileNavLinks.map((item) => (
@@ -87,30 +101,31 @@ export default function Navbar({ setIsModalOpen }: NavbarProps) {
                   key={item.name}
                   href={item.href}
                   onClick={() => setMobileMenuOpen(false)}
-                  className="flex items-center justify-between text-base sm:text-lg font-extrabold uppercase tracking-wide text-white hover:text-[#F5D21B] active:text-[#F5D21B] py-2.5 transition-colors"
+                  className="flex items-center justify-between text-xl font-black uppercase tracking-wide text-white active:text-[#F5D21B] py-3 border-b border-white/10"
                 >
                   <span>{item.name}</span>
-                  <ChevronRight className="w-4 h-4 text-[#E5B822]/70 shrink-0" />
+                  <ChevronRight className="w-5 h-5 text-[#E5B822]/70 shrink-0" />
                 </a>
               ))}
             </div>
 
-            {/* Compact Action Buttons */}
-            <div className="px-4 py-3 mt-auto border-t border-[#E5B822]/25 bg-[#0d0d0d] flex flex-col gap-2 shrink-0">
+            {/* Bottom Action Buttons */}
+            <div className="px-6 py-5 border-t border-[#E5B822]/25 bg-[#0d0d0d] flex flex-col gap-3 shrink-0">
               <button
                 type="button"
                 onClick={() => {
                   setMobileMenuOpen(false);
                   setIsModalOpen(true);
                 }}
-                className="w-full py-3 rounded-xl bg-[#F5D21B] bg-linear-to-r from-[#F5D21B] to-[#EA8C1E] text-[#090909] font-black uppercase text-xs tracking-widest text-center active:scale-98 cursor-pointer"
+                style={{ backgroundColor: '#F5D21B', color: '#090909' }}
+                className="w-full py-4 rounded-2xl bg-linear-to-r from-[#F5D21B] to-[#EA8C1E] font-black uppercase text-xs tracking-widest text-center active:scale-98 cursor-pointer"
               >
                 Book Free Trial
               </button>
               <a
                 href="#schedule"
                 onClick={() => setMobileMenuOpen(false)}
-                className="block w-full py-2.5 rounded-xl bg-[#161616] border border-[#E5B822]/35 text-[#F5D21B] font-bold text-xs uppercase tracking-widest text-center hover:bg-[#1f1f1f]"
+                className="block w-full py-3.5 rounded-2xl bg-[#161616] border border-[#E5B822]/35 text-[#F5D21B] font-bold text-xs uppercase tracking-widest text-center"
               >
                 Explore Full Schedule
               </a>
@@ -122,27 +137,27 @@ export default function Navbar({ setIsModalOpen }: NavbarProps) {
 
   return (
     <>
-      <nav className="sticky top-0 z-50 bg-[#090909] lg:bg-[#090909]/95 lg:backdrop-blur-xl border-b border-[#E5B822]/30 shadow-[0_4px_24px_rgba(0,0,0,0.85)]">
-        <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-24 flex items-center justify-between gap-2">
+      <nav
+        style={{ backgroundColor: '#090909' }}
+        className="sticky top-0 z-50 lg:bg-[#090909]/95 lg:backdrop-blur-xl border-b border-[#E5B822]/30 shadow-[0_4px_24px_rgba(0,0,0,0.85)]"
+      >
+        <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 sm:h-24 flex items-center justify-between gap-2">
           {/* Brand Logo */}
           <a
             href="/"
             aria-label="Trifit Home"
-            className="flex items-center gap-2 sm:gap-3 shrink-0 cursor-pointer group"
+            className="flex items-center gap-2.5 sm:gap-3 shrink-0 cursor-pointer group"
           >
-            <div className="w-10 h-10 sm:w-16 sm:h-16 rounded-full overflow-hidden shrink-0 bg-[#141414] ring-1 ring-[#E5B822]/40 group-hover:ring-[#F5D21B]/70 transition-all duration-300">
+            <div className="w-11 h-11 sm:w-16 sm:h-16 rounded-full overflow-hidden shrink-0 bg-[#141414] ring-1 ring-[#E5B822]/40">
               <img
                 src={logo}
                 alt="Trifit logo"
-                className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
+                className="w-full h-full object-cover"
               />
             </div>
             <div className="flex flex-col shrink-0">
-              <span className="text-lg sm:text-2xl font-black tracking-wider uppercase italic leading-none text-white whitespace-nowrap">
-                TRI
-                <span className="pr-1 text-[#F5D21B] bg-linear-to-r from-[#F5D21B] to-[#EA8C1E] bg-clip-text sm:text-transparent">
-                  FIT
-                </span>
+              <span className="text-xl sm:text-2xl font-black tracking-wider uppercase italic leading-none text-white whitespace-nowrap">
+                TRI<span className="pr-1 text-[#F5D21B]">FIT</span>
               </span>
               <span className="text-[9px] font-bold tracking-[0.2em] text-[#E5B822] uppercase mt-1 leading-none whitespace-nowrap">
                 Always Fit
@@ -168,13 +183,13 @@ export default function Navbar({ setIsModalOpen }: NavbarProps) {
             <button
               type="button"
               onClick={() => setIsModalOpen(true)}
-              className="relative group overflow-hidden px-5 xl:px-6 py-3 rounded-full bg-[#F5D21B] bg-linear-to-r from-[#F5D21B] to-[#EA8C1E] text-[#090909] font-black text-xs uppercase tracking-widest transition-all duration-300 hover:shadow-[0_0_25px_rgba(234,140,30,0.5)] transform hover:-translate-y-0.5 active:translate-y-0 cursor-pointer whitespace-nowrap"
+              style={{ backgroundColor: '#F5D21B', color: '#090909' }}
+              className="relative group overflow-hidden px-5 xl:px-6 py-3 rounded-full bg-linear-to-r from-[#F5D21B] to-[#EA8C1E] font-black text-xs uppercase tracking-widest transition-all duration-300 hover:shadow-[0_0_25px_rgba(234,140,30,0.5)] transform hover:-translate-y-0.5 active:translate-y-0 cursor-pointer whitespace-nowrap"
             >
               <span className="relative z-10 flex items-center gap-1.5">
                 Book Free Trial
                 <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
               </span>
-              <div className="absolute inset-0 bg-white/35 transform -skew-x-12 -translate-x-full group-hover:translate-x-full transition-transform duration-1000" />
             </button>
           </div>
 
@@ -183,7 +198,8 @@ export default function Navbar({ setIsModalOpen }: NavbarProps) {
             <button
               type="button"
               onClick={() => setIsModalOpen(true)}
-              className="px-3 py-1.5 rounded-lg bg-[#F5D21B] bg-linear-to-r from-[#F5D21B] to-[#EA8C1E] text-[#090909] font-black text-[11px] uppercase tracking-wider active:scale-95"
+              style={{ backgroundColor: '#F5D21B', color: '#090909' }}
+              className="px-3 py-2 rounded-xl bg-linear-to-r from-[#F5D21B] to-[#EA8C1E] font-black text-[11px] uppercase tracking-wider active:scale-95"
             >
               Free Trial
             </button>
@@ -193,7 +209,7 @@ export default function Navbar({ setIsModalOpen }: NavbarProps) {
               onClick={() => setMobileMenuOpen(true)}
               aria-expanded={mobileMenuOpen}
               aria-label="Open Menu"
-              className="p-2 rounded-lg bg-[#181818] border border-[#E5B822]/40 text-white hover:text-[#F5D21B] active:scale-95"
+              className="p-2.5 rounded-xl bg-[#181818] border border-[#E5B822]/40 text-white active:scale-95"
             >
               <Menu className="w-5 h-5 text-[#F5D21B]" />
             </button>

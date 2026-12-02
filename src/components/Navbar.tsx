@@ -51,6 +51,7 @@ export default function Navbar({ setIsModalOpen }: NavbarProps) {
               flexDirection: 'column',
               justifyContent: 'space-between',
               overflowY: 'auto',
+             border: '3px solid #F5D21B'
             }}
             className="lg:hidden text-white"
           >

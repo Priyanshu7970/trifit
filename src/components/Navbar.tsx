@@ -159,7 +159,7 @@ export default function Navbar({ setIsModalOpen }: NavbarProps) {
             </div>
             <div className="flex flex-col shrink-0">
               <span className="text-xl sm:text-2xl font-black tracking-wider uppercase italic leading-none text-white whitespace-nowrap">
-                TRI<span className="pr-1 text-[#F5D21B]">FIT</span>
+                TRI<span className="pr-1 text-[#F5D21B]">FITv2</span>
               </span>
               <span className="text-[9px] font-bold tracking-[0.2em] text-[#E5B822] uppercase mt-1 leading-none whitespace-nowrap">
                 Always Fit

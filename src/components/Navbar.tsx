@@ -45,8 +45,6 @@ export default function Navbar({ setIsModalOpen }: NavbarProps) {
               top: '0px',
               left: '0px',
               width: '100vw',
-              height: '100dvh',
-              minHeight: '100vh',
               zIndex: 99999,
               backgroundColor: '#090909',
               display: 'flex',

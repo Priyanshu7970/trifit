@@ -49,10 +49,9 @@ export default function App() {
       
 
       {/* NAVIGATION BAR */}
-<Navbar
-        brandName="TRIFIT"
-        onOpenTrialModal={setIsModalOpen}
-      />
+
+
+      <Navbar setIsModalOpen={setIsModalOpen} />
       {/* HERO SECTION */}
       <HeroSection/>
 

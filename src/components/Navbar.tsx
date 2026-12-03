@@ -40,80 +40,64 @@ export default function Navbar({ setIsModalOpen }: NavbarProps) {
             role="dialog"
             aria-modal="true"
             aria-label="Mobile Navigation"
-            style={{
-              position: 'fixed',
-              top: '0px',
-              left: '0px',
-              width: '100vw',
-              zIndex: 99999,
-              backgroundColor: '#090909',
-              display: 'flex',
-              flexDirection: 'column',
-              justifyContent: 'space-between',
-              overflowY: 'auto',
-             border: '3px solid #F5D21B'
-            }}
-            className="lg:hidden text-white"
+            className="fixed inset-0 z-99999 bg-[#090909]/98 backdrop-blur-xl text-white flex flex-col justify-between overflow-y-auto lg:hidden"
           >
             {/* Header */}
-            <div
-              style={{ height: '72px', flexShrink: 0 }}
-              className="flex items-center justify-between px-5 border-b border-[#E5B822]/25 bg-[#090909]"
-            >
+            <div className="h-20 shrink-0 flex items-center justify-between px-4 sm:px-6 border-b border-[#E5B822]/20 bg-[#090909]">
               <a
                 href="/"
                 onClick={() => setMobileMenuOpen(false)}
-                className="flex items-center gap-3"
+                className="flex items-center gap-2.5"
               >
-                <div className="w-10 h-10 rounded-full overflow-hidden bg-[#141414] ring-1 ring-[#E5B822]/40 shrink-0">
+                <div className="w-11 h-11 rounded-full overflow-hidden bg-[#141414] ring-1 ring-[#E5B822]/40 shrink-0">
                   <img
                     src={logo}
                     alt="Trifit logo"
                     className="w-full h-full object-cover"
                   />
                 </div>
-                <span className="text-xl font-black tracking-wider uppercase italic text-white leading-none">
-                  TRI<span className="text-[#F5D21B]">FIT</span>
-                </span>
+                <div className="flex flex-col">
+                  <span className="text-xl font-black tracking-wider uppercase italic text-white leading-none">
+                    TRI<span className="text-[#F5D21B]">FIT</span>
+                  </span>
+                  <span className="text-[9px] font-bold tracking-[0.2em] text-[#E5B822] uppercase mt-1 leading-none">
+                    Always Fit
+                  </span>
+                </div>
               </a>
 
               <button
                 type="button"
                 onClick={() => setMobileMenuOpen(false)}
                 aria-label="Close Menu"
-                className="flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#181818] border border-[#E5B822]/40 text-[#F5D21B] font-bold text-xs uppercase tracking-wider"
+                className="p-2.5 rounded-xl bg-[#181818] border border-[#E5B822]/40 text-[#F5D21B] active:scale-95 transition-transform cursor-pointer"
               >
-                <span>Close</span>
                 <X className="w-5 h-5" />
               </button>
             </div>
 
             {/* Navigation Links */}
-            <div
-              style={{ flex: '1 1 auto', display: 'flex', flexDirection: 'column', justifyContent: 'space-evenly' }}
-              className="px-6 py-4"
-            >
-              <span className="text-[11px] font-black uppercase tracking-[0.25em] text-[#EA8C1E]">
+            <div className="flex-1 flex flex-col justify-center px-6 py-6">
+              <span className="text-[11px] font-black uppercase tracking-[0.25em] text-[#EA8C1E] mb-3">
                 NAVIGATION
               </span>
-              {mobileNavLinks.map((item) => (
-                <a
-                  key={item.name}
-                  href={item.href}
-                  onClick={() => setMobileMenuOpen(false)}
-                  className="flex items-center justify-between text-xl font-black uppercase tracking-wide text-white py-3 border-b border-white/10"
-                >
-                  <span>{item.name}</span>
-                  <ChevronRight className="w-5 h-5 text-[#E5B822]/70 shrink-0" />
-                </a>
-              ))}
+              <div className="flex flex-col divide-y divide-white/10">
+                {mobileNavLinks.map((item) => (
+                  <a
+                    key={item.name}
+                    href={item.href}
+                    onClick={() => setMobileMenuOpen(false)}
+                    className="group flex items-center justify-between text-lg sm:text-xl font-black uppercase tracking-wide text-white py-4 active:text-[#F5D21B] transition-colors"
+                  >
+                    <span>{item.name}</span>
+                    <ChevronRight className="w-5 h-5 text-[#E5B822]/70 group-active:translate-x-1 transition-transform shrink-0" />
+                  </a>
+                ))}
+              </div>
             </div>
 
             {/* Bottom Buttons */}
-            <div
-              style={{ flexShrink: 0 }}
-              className="px-6 py-5 border-t border-[#E5B822]/25 bg-[#0d0d0d] flex flex-col gap-3"
-            >
+            <div className="shrink-0 px-6 pt-5 pb-[max(1.5rem,env(safe-area-inset-bottom))] border-t border-[#E5B822]/20 bg-[#0d0d0d] flex flex-col gap-3">
               <button
                 type="button"
                 onClick={() => {
@@ -121,14 +105,15 @@ export default function Navbar({ setIsModalOpen }: NavbarProps) {
                   setIsModalOpen(true);
                 }}
                 style={{ backgroundColor: '#F5D21B', color: '#090909' }}
-                className="w-full py-4 rounded-2xl bg-linear-to-r from-[#F5D21B] to-[#EA8C1E] font-black uppercase text-xs tracking-widest text-center cursor-pointer"
+                className="w-full py-4 rounded-2xl bg-linear-to-r from-[#F5D21B] to-[#EA8C1E] font-black uppercase text-xs tracking-widest text-center flex items-center justify-center gap-2 active:scale-[0.98] transition-transform cursor-pointer shadow-[0_4px_20px_rgba(245,210,27,0.25)]"
               >
-                Book Free Trial
+                <span>Book Free Trial</span>
+                <ArrowRight className="w-4 h-4" />
               </button>
               <a
                 href="#schedule"
                 onClick={() => setMobileMenuOpen(false)}
-                className="block w-full py-3.5 rounded-2xl bg-[#161616] border border-[#E5B822]/35 text-[#F5D21B] font-bold text-xs uppercase tracking-widest text-center"
+                className="block w-full py-3.5 rounded-2xl bg-[#161616] border border-[#E5B822]/35 text-[#F5D21B] font-bold text-xs uppercase tracking-widest text-center active:bg-[#1f1f1f] transition-colors"
               >
                 Explore Full Schedule
               </a>
@@ -198,7 +183,7 @@ export default function Navbar({ setIsModalOpen }: NavbarProps) {
               type="button"
               onClick={() => setIsModalOpen(true)}
               style={{ backgroundColor: '#F5D21B', color: '#090909' }}
-              className="px-3 py-2 rounded-xl bg-linear-to-r from-[#F5D21B] to-[#EA8C1E] font-black text-[11px] uppercase tracking-wider"
+              className="px-3.5 py-2 rounded-xl bg-linear-to-r from-[#F5D21B] to-[#EA8C1E] font-black text-[11px] uppercase tracking-wider active:scale-95 transition-transform"
             >
               Free Trial
             </button>
@@ -208,7 +193,7 @@ export default function Navbar({ setIsModalOpen }: NavbarProps) {
               onClick={() => setMobileMenuOpen(true)}
               aria-expanded={mobileMenuOpen}
               aria-label="Open Menu"
-              className="p-2.5 rounded-xl bg-[#181818] border border-[#E5B822]/40 text-white"
+              className="p-2.5 rounded-xl bg-[#181818] border border-[#E5B822]/40 text-white active:scale-95 transition-transform"
             >
               <Menu className="w-5 h-5 text-[#F5D21B]" />
             </button>
